@@ -62,7 +62,7 @@ def main():
     cli.add_argument("video", type=Path)
     cli.add_argument("new_folder", type=Path)
     cli.add_argument(
-        "--cuts", type=Path, help="JSON array of zero-based shot start frames or Mensahe timing.json"
+        "--cuts", type=Path, help="JSON array of zero-based shot start frames or rows beginning with a frame number"
     )
     cli.add_argument("--frames", type=int, help="Intended total decoded frame count")
     cli.add_argument(
@@ -76,7 +76,7 @@ def main():
         "--profile",
         choices=["general", "vertical"],
         default="general",
-        help="Vertical requires 9:16 H.264 with 48 kHz stereo AAC and recap mix levels",
+        help="Vertical requires 9:16 H.264 with 48 kHz stereo AAC and audio level targets",
     )
     cli.add_argument("--aspect", help="Expected display ratio, e.g. 16:9, 4:5 or 1:1")
     cli.add_argument(

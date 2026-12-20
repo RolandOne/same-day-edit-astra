@@ -1,79 +1,71 @@
 # Same Day Edit by Astra
 
-**How we edited *Mensahe* with GPT-6.3 Astra in Codex**
+A video editing skill for Codex. Use `$astra-sde` to plan a story, cut your footage, refine an existing edit or check a finished export.
 
-We gave Astra a question, a stack of news clips and a music cue. The best edit came from a follow-up request. Freeze the answer, play the chorus again and cut from one raised hand to two hands joined onstage.
+[Editing workflow](skills/astra-sde/SKILL.md) · [Rough cut tool](skills/astra-sde/scripts/assemble.py) · [Export checks](skills/astra-sde/scripts/check_cut.py)
 
-[Read the prompts and timeline](skills/astra-sde/references/mensahe.md) · [See the edit code](skills/astra-sde/scripts/mensahe/) · [Check an export](skills/astra-sde/scripts/check_cut.py)
+## Get started
 
-## Try it with your footage
+1. Clone this repo and open it in Codex. For an existing project, copy [skills/astra-sde](skills/astra-sde) into that project's `.agents/skills/astra-sde` folder. The repo already has a discovery link. If symlinks are unavailable, use the copy method in your own project.
+2. Put your footage in `media/` or tell Codex where it is. For planning, you can start with just an idea.
+3. Type `$astra-sde` and describe the result. Include the audience, the moment you want viewers to remember, and anything the edit must preserve.
 
-`$astra-sde` is a [Codex skill](https://developers.openai.com/codex/skills/). It gives the assistant an editing workflow. You choose the model in Codex and supply your own recordings. No separate model API key is required by the scripts.
+The [Codex skill](https://developers.openai.com/codex/skills/) supplies editing instructions. You select the model. For example, GPT-6.3 Astra can turn a brief into shot choices and write code to render them locally. The bundled scripts need Python 3.11+, FFmpeg with libx264 and ffprobe. They need no separate API key.
 
-1. Clone this repo and open the folder in Codex, or copy [skills/astra-sde](skills/astra-sde) into your project's `.agents/skills/astra-sde` directory. The repo already includes a discovery link. If your system does not preserve symlinks, use the copy method in a separate project.
-2. Put an interview, two or three earlier clips and a music cue you can use in a local `media/` folder. Keep originals untouched. You can skip the song for a dialogue edit.
-3. Ask Codex to use `$astra-sde`. If the skill does not appear, open a fresh session. Start with a plan, then ask for a local render when you like the timing.
-
-```text
-Use $astra-sde. Watch the clips in media/ and find a question with
-a great answer. Give me a 30-second vertical edit plan. Start on the
-question with room tone. Just before the answer, cut to two earlier
-moments that change how we hear it. Return to the real answer on a
-musical accent. Keep original speech intact. List source timecodes,
-the exact music cue and any missing material. Stop at the plan.
-```
+## Write a useful prompt
 
 ```text
-Use $astra-sde to render that plan into a new folder under renders/.
-Keep the dialogue clear, captions readable and hands in frame.
-Check the export and give me the video, timeline and review sheets.
+Use $astra-sde to turn [source files or idea] into a [length and format]
+video for [audience]. Open with [moment]. Build toward [payoff].
+Keep [important details] intact. Use [sound and caption preferences].
+Deliver [a plan, a rough cut, a finished export or review notes].
 ```
 
-## How we made the Reel
+### Event highlights
 
-We chose the story, music and revisions. GPT-6.3 Astra helped research the archive and wrote the editing code in Codex. Python placed the shots and mixed the dialogue with the music. FFmpeg cropped, retimed and encoded the footage. C++ and Cairo drew the captions and applied the finishing touches. The voices came from the recordings.
+> Use $astra-sde to make a 90-second widescreen wedding film from media/. Sync both cameras to the ceremony audio. Let the vows carry the story. Keep the room laughter and end on the first dance. Save a local review copy.
 
-| Version | What changed |
-|---|---|
-| 61.3 seconds | A reporter asks a question. A dated flashback interrupts it. We come back to the answer on the musical farewell. |
-| 73.4 seconds | We hold the gesture for 57 frames, restart the chorus and play ten quick memory shots before the camera resumes. |
+### Screen recording
 
-The [case study](skills/astra-sde/references/mensahe.md) includes reconstructed prompts, source notes and the precise timing of both edits. The archival footage and music stay out of this repository. The replay scripts depend on those files. You can use the general skill and review helper without them.
+> Use $astra-sde to turn my screen recording into a beginner tutorial. Open with the finished result. Trim waiting time, keep each click visible and caption the keyboard shortcuts. Leave out music.
 
-## Other ways to use the skill
+### Documentary planning
 
-**Same-day highlights**
+> Use $astra-sde to plan a five-minute documentary about our neighborhood market. Find three potential openings in the interviews and list timecodes, missing context and pickup shots. Stop at the plan.
 
-> Use $astra-sde to make a 90-second widescreen wedding film for tonight’s reception. Sync both cameras to the ceremony audio. Let the vows tie the day together, keep the room laughter and end on the first dance. Export a local review copy.
+### Recut for social
 
-**Tutorial**
+> Use $astra-sde to make square and vertical versions of my product demo. Show the benefit in the first three seconds. Keep the product and captions visible in both versions. Preserve the original audio timing and export each version separately.
 
-> Use $astra-sde to turn this screen recording into a clear beginner tutorial. Open with the finished result. Trim the waiting, keep each click visible and add captions. No background music.
+## Run a rough cut yourself
 
-**Documentary research**
+Save the following as `plan.json` beside your `media/` folder. Change the filenames and time ranges to match your clips. Times are in source seconds. Use even output dimensions, an integer frame rate and square-pixel source footage.
 
-> Use $astra-sde to research the rise and fall of Nokia’s handset business. Pitch three different openings for an eight-minute documentary, with dated sources and archive leads. Stop before scripting or rendering.
+```json
+{
+  "size": [1280, 720],
+  "fps": 30,
+  "shots": [
+    {"file": "media/wide.mp4", "in": 0.5, "out": 3.5},
+    {"file": "media/detail.mp4", "in": 1, "out": 3}
+  ]
+}
+```
 
-**Social cut**
-
-> Use $astra-sde to cut a 20-second square product teaser and a vertical version from my launch footage. Make the benefit clear on mute. Reframe the product and text for each screen.
-
-**Flashback recap**
-
-> Use $astra-sde to make a music-led recap. Open on the question, cut to the earlier promise, then return to the original answer on the musical accent. Keep the separate appearances dated.
-
-## Check your own video
-
-The review helper uses Python 3.11+, FFmpeg and ffprobe. It decodes the video, measures the first audio stream when present and generates a JSON report and contact sheets. Pass the intended settings to check a specific export. Use a fresh review directory each time.
+Run from the repository root with a fresh destination.
 
 ```sh
-python3 -B skills/astra-sde/scripts/check_cut.py film.mp4 review-01 --aspect 16:9 --fps 25 --audio required
+python3 -B skills/astra-sde/scripts/assemble.py plan.json renders/v1
+python3 -B skills/astra-sde/scripts/check_cut.py renders/v1/rough.mp4 renders/v1/review \
+  --cuts renders/v1/cuts.json --aspect 16:9 --fps 30 --frames 150
 ```
 
-For a vertical Reel, use the included profile to check framing, audio, loudness and stream alignment.
+The assembler makes straight cuts, fits each shot inside the frame with padding and keeps the first audio track. It fills missing audio with silence when mixing voiced and silent clips. A fully silent sequence stays video-only. For custom reframing, music, titles or transitions, ask Codex to build those into the edit.
+
+## Check any export
 
 ```sh
-python3 -B skills/astra-sde/scripts/check_cut.py renders/reel.mp4 review-02 --profile vertical --fps 30
+python3 -B skills/astra-sde/scripts/check_cut.py film.mp4 review-01 --at 1.5
 ```
 
-Open the generated contact sheets and listen to the result. A successful decode cannot tell you whether the joke lands.
+The review folder contains a JSON report and contact sheets. Add `--profile vertical` for a 9:16 H.264 export with 48 kHz stereo AAC and loudness checks. Use `--help` for other targets. Listen at normal speed and review the pictures at the intended screen size before sharing.

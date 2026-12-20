@@ -26,7 +26,7 @@ Pick or combine approaches. Invent a different structure when the brief calls fo
 | Narrative, fiction or animation | A character, goal and change | Block the action and test timing in a rough storyboard or animatic. Track continuity, screen direction and sound across shots. |
 | Trailer, ad or social teaser | The promise of an experience | Build intrigue or show proof. Choose deliberately whether to reveal the outcome. Include a call to action only when it serves the brief. |
 | Music video, highlights or visual loop | A rhythmic phrase, movement or visual motif | Map the strongest accents, vary shot lengths and design the last-to-first transition for loops. |
-| Comedy, flashback or retrospective | The ending whose meaning changes with context | Interrupt the setup, show the contrast and return to the original moment. See [Mensahe](references/mensahe.md) for one worked example. |
+| Comedy, flashback or retrospective | The ending whose meaning changes with context | Interrupt the setup, show the contrast and return to the original moment. |
 
 For longer work, outline chapters, each with a purpose and a transition. For short edits, remove beats that repeat the same idea. A single continuous shot is valid when continuity matters more than coverage.
 
@@ -38,6 +38,15 @@ For longer work, outline chapters, each with a purpose and a transition. For sho
 4. Keep an editable timeline or reproducible code. Record source ranges, timeline positions, transforms, transitions, captions and sound changes as appropriate. Maintain enough handles for revisions. Compare alternate versions only where they answer a real editorial question.
 5. Watch the whole sequence for clarity, rhythm and continuity. Let silence or ambience carry a beat where useful. If mixing, preserve intelligibility, smooth audio edits and measure after encoding. Use captions, titles, grading and effects to guide attention. Review every requested aspect ratio independently, especially text, hands, faces and screen details.
 
+## Make a rough cut from local clips
+
+When simple cuts fit the brief, use [assemble.py](scripts/assemble.py) from this skill directory. Create a JSON plan with `size` as [width, height], an integer `fps`, and ordered `shots`. Each shot has a `file` relative to the plan, plus `in` and `out` in source seconds. Use even dimensions and square-pixel sources. The helper fits the full picture with padding and keeps the first audio track where available. Use a custom edit for transitions, reframing, graphics or music mixing.
+
+```sh
+python3 -B scripts/assemble.py "$PLAN" "$NEW_OUTPUT_DIR"
+python3 -B scripts/check_cut.py "$NEW_OUTPUT_DIR/rough.mp4" "$NEW_OUTPUT_DIR/review" --cuts "$NEW_OUTPUT_DIR/cuts.json"
+```
+
 ## Export and review
 
 Use the requested output settings, then applicable project defaults. Otherwise preserve the intended composition and cadence. A local H.264 MP4 with AAC when audio is present is a practical review copy. Keep any requested master, transparency, multichannel audio or other format requirements separate.
@@ -48,8 +57,8 @@ For local checks, the [review helper](scripts/check_cut.py) needs Python 3.11+, 
 python3 -B scripts/check_cut.py "$VIDEO" "$NEW_REVIEW_DIR"
 ```
 
-- Add `--aspect 16:9`, `--audio required` or `--audio none`, `--fps 25`, `--frames 500` or other targets as needed. Use `--help` for details. `--profile vertical` applies the original vertical recap checks.
-- Pass `--cuts` a JSON array of zero-based shot start frames beginning at 0, or the Mensahe timing file. Without it, the helper samples evenly. Repeat `--at` for key moments in seconds on constant-frame-rate exports.
+- Add `--aspect 16:9`, `--audio required` or `--audio none`, `--fps 25`, `--frames 500` or other targets as needed. Use `--help` for details. `--profile vertical` checks 9:16 H.264 with stereo 48 kHz AAC, −14 ±1 LUFS and a −1.5 dBTP peak ceiling.
+- Pass `--cuts` a JSON array of zero-based shot start frames beginning at 0, or rows with the start frame first. Without it, the helper samples evenly. Repeat `--at` for key moments in seconds on constant-frame-rate exports.
 - Inspect the report and contact sheets. Check the requested specs separately when the helper does not cover them. Play at normal speed with the intended sound, check sync and transitions, then check at the destination size. For mute-first viewing, review silently too. Report any untested playback or missing material.
 
 Deliver the requested artifact, key creative decision, verification and remaining limitations. Keep work local. Leave distribution to the user.
