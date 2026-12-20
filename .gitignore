@@ -1,0 +1,13 @@
+.DS_Store
+.test-tmp/
+work/
+renders/
+.venv/
+__pycache__/
+.env*
+*.mp4
+*.m4a
+*.wav
+*.mov
+*.jpg
+*.png

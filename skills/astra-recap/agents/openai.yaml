@@ -1,0 +1,4 @@
+interface:
+  display_name: "Astra Recap"
+  short_description: "Edit real footage into music-led vertical recaps"
+  default_prompt: "Use $astra-recap to turn my footage into a vertical flashback recap with original dialogue, a timed music cue and a clean return to the opening scene."
