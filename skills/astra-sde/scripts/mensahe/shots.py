@@ -60,17 +60,47 @@ shot(53.01, "../01-Prayer.mp4", 2.34, (424, 0, 470, 510), 0.81, 5)
 shot(54.32, "../03-GMA-Context.mp4", 6.42, (515, 0, 514, 510), 0.9)
 shot(55.45, P, 9.25, ("62-62*clip((t-.12)/.7,0,1)", 0, 1256, 1256), 1, 4)
 shot(56.90, P, 10.7, (0, 0, 1256, 1256), 0.5)
-shot(58.30, P, 11.4, ("516*clip(t/.69,0,1)", 0, 1256, 1256), 0.76)
-N = 1839
+ENCORE = environ.get("MENSAHE_CUT") == "encore"
+if ENCORE:
+    # Freeze the actual press frame, then resolve the hand motif on the second chorus.
+    shot(57.967, P, 11.233, (0, 0, 1256, 1256), 0)
+    shot(59.867, "x9767ey", 38.85, (146, 0, 806, 466), 0.83)
+    shot(61.40, "x97lsds", 36.64, (487, 0, 580, 516), 0.93)
+    shot(62.13, "x97lsds", 38.84, (261, 105, 704, 406), 0.85)
+    shot(63.03, A + "x8aauqi.mp4", 40.82, (378, 0, 616, 494), 0.85)
+    shot(63.97, A + "x8aauqi.mp4", 51.38, (146, 0, 776, 502), 0.82)
+    shot(64.93, "../v12/assets/x8bsziq.mp4", 33.58, (317, 134, 394, 378), 0.81, 3)
+    shot(65.97, "../v12/assets/x8bsziq.mp4", 21.70, (605, 134, 412, 384), 0.81)
+    shot(67.03, "../v12/assets/x97l7fm.mp4", 44.19, (404, 0, 768, 526), 0.89)
+    shot(67.97, "../v6/refs/briefing.mp4", 16.05, (324, 102, 674, 445), 0.95)
+    shot(68.87, "../01-Prayer.mp4", 0.18, (468, 18, 378, 462), 0.86)
+    shot(69.93, P, 11.233, (0, 0, 1256, 1256), 0.5)
+    shot(70.27, P, 11.40, ("516*clip(t/.69,0,1)", 0, 1256, 1256), 0.76)
+    N = 2202
+else:
+    shot(58.30, P, 11.4, ("516*clip(t/.69,0,1)", 0, 1256, 1256), 0.76)
+    N = 1839
 
 
 def get(i, test=False):
     a, f, sec, (x, y, w, h), speed, diss = L[i]
     b = L[i + 1][0] if i + 1 < len(L) else N
     n = b - a
+    hold = speed == 0
+    if hold:
+        speed = 1
     ht = 2 * round(360 * h / w)
     height = min(ht, 966)
     vf = f"setpts=(PTS-STARTPTS)/{speed},fps=30,crop={w}:{h}:'{x}':{y},scale=720:{ht}:flags=lanczos,crop=720:{height},setsar=1"
+    montage = ENCORE and 1796 <= a < 2098
+    if hold:
+        vf += ",trim=end_frame=1,tpad=stop_mode=clone:stop_duration=3"
+    if montage:
+        if a < 2011:
+            vf += ",eq=saturation=1.02:contrast=1.055,colorbalance=rh=.055:bm=-.050:rs=.016"
+        else:
+            vf += ",eq=saturation=.59:contrast=1.04,colorbalance=bh=.022:bs=.022"
+        vf += f",scale=720:{height},setsar=1"
     if a >= 105 and a < 1590:
         vf += (
             ",eq=saturation="
@@ -81,7 +111,11 @@ def get(i, test=False):
     if test:
         vf += f",select='eq(n,{int(n * 0.50)})',scale=216:{round(height * 0.3)},pad=216:310:0:(oh-ih)/2"
     else:
-        vf += ",split[main][soft];[soft]scale=120:108,crop=60:108,gblur=sigma=9,eq=saturation=.66,lut=y='val*0.40+7',scale=720:1280[back];[back][main]overlay=0:540-h/2,setsar=1"
+        center = 612 if montage else 540
+        vf += f",split[main][soft];[soft]scale=120:108,crop=60:108,gblur=sigma=9,eq=saturation=.66,lut=y='val*0.40+7',scale=720:1280[back];[back][main]overlay=0:{center}-h/2,setsar=1"
+        if hold:
+            # Keep the hand at frame left during the slow push.
+            vf += ",scale=w='2*ceil(360*(1+0.063*(1-cos(PI*min(t/1.86,1)))/2))':h=-2:eval=frame:flags=bicubic,crop=720:1280:0:(ih-1280)*0.41,setsar=1"
     cmd = [
         "ffmpeg",
         "-v",
@@ -122,7 +156,7 @@ if __name__ == "__main__":
     if "test" in sys.argv:
         d = b"".join(get(i, True) for i in range(len(L)))
         sp.run(
-            "ffmpeg -loglevel error -y -f rawvideo -pix_fmt bgra -s 216x310 -i - -vf tile=6x6:padding=3 -frames:v 1 -q:v 2 work/select.jpg".split(),
+            "ffmpeg -loglevel error -y -f rawvideo -pix_fmt bgra -s 216x310 -i - -vf tile=6x8:padding=3 -frames:v 1 -q:v 2 work/select.jpg".split(),
             input=d,
             check=True,
         )

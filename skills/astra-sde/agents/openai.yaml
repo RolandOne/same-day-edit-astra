@@ -1,0 +1,4 @@
+interface:
+  display_name: "Same Day Edit by Astra"
+  short_description: "Plan, edit and review videos across formats and genres"
+  default_prompt: "Use $astra-sde to turn my brief and available media into a polished local video for my audience and chosen format."

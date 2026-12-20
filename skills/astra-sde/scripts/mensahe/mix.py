@@ -5,6 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
+from shots import ENCORE, N
+
 MEDIA = Path(environ["RECAP_MEDIA"])
 R = 48000
 
@@ -67,7 +69,6 @@ def put(x, dest, t):
     dest[a : a + len(x)] += x
 
 
-N = 1839
 D = N / 30
 
 
@@ -93,7 +94,7 @@ def build():
     stem("assets/x977pcq-60.mp4", 22.68, 22.41, 4.97, -14.7, [(0, 0), (0.14, 1), (4.78, 1), (4.96, 0)])
     stem("assets/xb7nej2.mp4", 8.91, 40.19, 3.41, -14.8, [(0, 0), (0.064, 1), (3.29, 1), (3.41, 0)])
     stem(p, 8.74, 54.94, 1.96, -32, [(0, 0), (0.2, 0.7), (1.67, 0.48), (1.96, 0)])
-    stem(p, 11.4, 58.3, 1.37, -30.0, [(0, 0), (0.25, 0.7), (0.72, 1), (1.33, 0)])
+    stem(p, 11.4, 70.27 if ENCORE else 58.3, 1.37, -30.0, [(0, 0), (0.25, 0.7), (0.72, 1), (1.33, 0)])
     song = "../v8/scratch/sienna0.m4a"
     cue = 5.95
     wave = read(song, 0, D - cue)
@@ -123,9 +124,22 @@ def build():
         (43.54, 0.14),
         (44.15, 1),
         (56.9, 0.98),
-        (59.92, 0.7),
-        (61.24, 0),
     ]
+    if ENCORE:
+        reprise(59.76, 0, 0.17)
+        levels.extend(
+            [
+                (58.82, 0.92),
+                (59.68, 0.72),
+                (59.99, 1.04),
+                (69.35, 1.04),
+                (71.76, 0.92),
+                (72.55, 0.52),
+                (73.36, 0),
+            ]
+        )
+    else:
+        levels.extend([(59.92, 0.7), (61.24, 0)])
     wave = env(wave, [(t - cue, g) for t, g in levels])
     put(wave * db(-15 - loud(wave)), mix, cue)
     gain = -14.3 - loud(mix)

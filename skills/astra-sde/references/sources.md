@@ -19,3 +19,17 @@ The flashback connects separate public events for satire. The recordings do not 
 The separate audition (outside the repo) retains the reporter’s question and Duterte’s answer on teaming up with the Marcoses again, from [Manila Bulletin](https://www.dailymotion.com/video/x95vs6w) at 7.48–12.73 seconds in the local source.
 
 [The End of the World](https://music.apple.com/us/album/the-end-of-the-world-from-avengers-doomsday/6838484083?i=6838484084) by Sienna Spiro is a 30-second catalog preview with repeated orchestral and vocal passages in this private edit. Rights to publish or monetize the music and third-party footage have not been verified.
+
+## Encore footage
+
+After the hold, the song plays over silent excerpts. The original press recording resumes at the same source position. Offsets refer to the local extracts, which may start after the beginning of the linked broadcasts.
+
+| Encore time | Footage and local in-points |
+|---|---|
+| 59.87–61.40 | [GMA archive of the joined hands](https://www.dailymotion.com/video/x9767ey), 38.85 s |
+| 61.40–63.03 | [Motorcade in a later GMA report](https://www.dailymotion.com/video/x97lsds), 36.64 and 38.84 s |
+| 63.03–64.93 | [News5 rally](https://www.dailymotion.com/video/x8aauqi), 40.82 and 51.38 s |
+| 64.93–67.03 | [GMA inauguration photo opportunity](https://www.dailymotion.com/video/x8bsziq), 33.58 and 21.70 s |
+| 67.03–68.87 | [October briefing](https://www.dailymotion.com/video/x97l7fm), 44.19 s, then [November briefing](https://www.dailymotion.com/video/x99m036), 16.05 s |
+| 68.87–69.93 | [Church footage](https://www.dailymotion.com/video/xc6dk4q?start=1116), 0.18 s |
+| 69.93–73.40 | Davao press recording cited above, 11.233 s and 11.40 s |

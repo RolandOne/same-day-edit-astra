@@ -11,3 +11,12 @@ __pycache__/
 *.mov
 *.jpg
 *.png
+
+media/
+review-*/
+*.webm
+*.mp3
+*.flac
+*.mkv
+*.aac
+*.zip

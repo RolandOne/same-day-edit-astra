@@ -60,19 +60,20 @@ void draw(int i){
  if(d.line[0])type(c,d.line,1100,quote?53:50,false,quote);
  cairo_destroy(c);cairo_surface_flush(surf);cairo_surface_destroy(surf);
 }
-int main(){
+int main(int argc, char **argv){
+ const int frames = argc == 2 ? atoi(argv[1]) : 1839;
  for(int y=0;y<H;y++)for(int x=0;x<W;x++){
  double r=pow((x-360)/382.,2)+pow((y-540)/544.,2);
  shade[y][x]=round(255*unit(1-.035*r-.035*r*r));
  }
  int prev=-1;unsigned int rng=425;
- for(int n=0;n<1839;n++){
+ for(int n=0;n<frames;n++){
  if(fread(img,1,sizeof img,stdin)!=sizeof img)return 2;
  int idx=-1;double alpha=0,t=n/30.;
  for(int j=0;j<int(sizeof(cards)/sizeof(cards[0]));j++){
  auto &s=cards[j];if(t>=s.a&&t<s.b){idx=j;alpha=min(j==0?1.0:unit((t-s.a)*7+.2),unit((s.b-t)*9));break;}}
  if(prev!=idx)draw(idx);prev=idx;
- int opacity=round(255*alpha),end=round(255*unit((1838-n)/12.));
+ int opacity=round(255*alpha),end=round(255*unit((frames-1-n)/12.));
  for(int y=0;y<H;y++)for(int x=0;x<W;x++){
  unsigned char*p=img[y][x],*a=overlay[y][x];int f=shade[y][x];
  int inv=255-((a[3]*opacity+127)/255);
