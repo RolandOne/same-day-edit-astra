@@ -2,7 +2,7 @@
 
 A video editing skill for Codex. Use `$astra-sde` to plan a story, cut your footage, refine an existing edit or check a finished export.
 
-[Editing workflow](skills/astra-sde/SKILL.md) · [Rough cut tool](skills/astra-sde/scripts/assemble.py) · [Export checks](skills/astra-sde/scripts/check_cut.py)
+[Editing workflow](skills/astra-sde/SKILL.md) · [Source footage](skills/astra-sde/references/video-sources.md) · [Rough cut tool](skills/astra-sde/scripts/assemble.py) · [Export checks](skills/astra-sde/scripts/check_cut.py)
 
 ## Get started
 
@@ -42,6 +42,12 @@ For an earlier project, ask which recording the final mix used. The [audio workf
 ### Recut for social
 
 > Use $astra-sde to make square and vertical versions of my product demo. Show the benefit in the first three seconds. Keep the product and captions visible in both versions. Preserve the original audio timing and export each version separately.
+
+### Combine your footage with a video link
+
+> Use $astra-sde to cut a 30-second recap from my event footage. Use the interview in media/ and the 02:10–02:18 demonstration from my published video at [link]. Check for an existing copy first. Preserve the speaker’s audio and give me a source log with the local edit.
+
+The optional [sourcing helper](skills/astra-sde/references/video-sources.md) accepts local files and selected sections of authorized, non-music videos on YouTube, Facebook, Instagram and Dailymotion. It uses `yt-dlp` for remote sections only. Availability depends on the page and platform. Local editing works without it.
 
 ## Run a rough cut yourself
 

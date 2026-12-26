@@ -1,6 +1,6 @@
 ---
 name: astra-sde
-description: Plan, create, recut and review videos from an idea, brief or existing media. Use for same-day edits, long-form stories, short clips, demonstrations, explainers, trailers, montages and other video projects, including research, shot selection, sound, pacing and local export.
+description: Plan, create, recut and review videos from an idea, brief, local files or authorized video links. Use for same-day edits, long-form stories, short clips, demonstrations, explainers, trailers and montages, including sourcing footage, shot selection, sound, pacing and local export.
 ---
 
 # Same Day Edit by Astra
@@ -37,6 +37,14 @@ For longer work, outline chapters, each with a purpose and a transition. For sho
 3. Choose a timing anchor such as dialogue, action, narration, a score or a demonstration. Make a rough assembly around it before adding effects. For multiple cameras, align shared events or waveform peaks and check drift near the end. For mixed frame rates, preserve real-time sync before retiming selected moments.
 4. Keep an editable timeline or reproducible code. Record source ranges, timeline positions, transforms, transitions, captions and sound changes as appropriate. Maintain enough handles for revisions. Compare alternate versions only where they answer a real editorial question.
 5. Watch the whole sequence for clarity, rhythm and continuity. Let silence or ambience carry a beat where useful. If mixing, preserve intelligibility, smooth audio edits and measure after encoding. Use captions, titles, grading and effects to guide attention. Review every requested aspect ratio independently, especially text, hands, faces and screen details.
+
+## Source footage from files or video links
+
+1. Determine whether a link is a style reference, evidence for research or footage for the cut. For research, inspect the accessible page and log useful timestamps. For an edit, check the project, previous source logs and supplied files first. A local-only edit can go straight to the assembler.
+2. For missing shots, locate the original publisher and verify the footage, date, speaker and actual reuse basis. Prefer the original over a repost. Use existing authorization without asking for it again. A public link alone does not establish permission. Keep protected music, including music embedded in online videos, out of remote acquisition. Follow the audio guidance below.
+3. Use [source_media.py](scripts/source_media.py) to prepare local files and cached sections. Add `--fetch` only for authorized, non-music footage. Request specific ranges in source seconds, including any handles needed for a recut. Choose a resolution suited to the crop. See [source plans and commands](references/video-sources.md).
+4. Inspect the first and last frames and listen to each selected passage. Check the speaker, timing, source credit, picture quality and audio before assembly. Keep the generated `sources.json` with the edit. Use the generated `plan.json` for assembly so source offsets are applied only once.
+5. If a site blocks access, a recording is unavailable or permission is unresolved, identify the missing shot and keep working on independent parts. Use a supplied export or another authorized source when available. Never bypass access controls, invent provenance or present an unreviewed placeholder as verified footage.
 
 ## Find and reuse audio
 
