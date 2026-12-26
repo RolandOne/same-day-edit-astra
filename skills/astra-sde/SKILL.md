@@ -38,6 +38,14 @@ For longer work, outline chapters, each with a purpose and a transition. For sho
 4. Keep an editable timeline or reproducible code. Record source ranges, timeline positions, transforms, transitions, captions and sound changes as appropriate. Maintain enough handles for revisions. Compare alternate versions only where they answer a real editorial question.
 5. Watch the whole sequence for clarity, rhythm and continuity. Let silence or ambience carry a beat where useful. If mixing, preserve intelligibility, smooth audio edits and measure after encoding. Use captions, titles, grading and effects to guide attention. Review every requested aspect ratio independently, especially text, hands, faces and screen details.
 
+## Find and reuse audio
+
+- When asked how a previous edit got its sound, trace the final mix back through its timeline, mix scripts, credits and source logs. Identify the dialogue, music and effects separately. Distinguish the reference that inspired the edit from the recording actually used. If the evidence ends at a filename, say so.
+- For a recut, check the supplied footage, audio tracks, approved stems and authorized local or connected library first. Match the recording and version by ear. Use the original audio from supplied video when requested. A song can come from the user's video or audio file without a catalog lookup.
+- Treat external song links, including YouTube and streaming previews, as references. Do not download protected music from them. If the recording is missing, ask for the file or access to an authorized library and continue with dialogue, room tone and timing markers. Keep publication clearance separate from file availability.
+- For repeated musical accents, mark the spoken word or action that triggers each one. Put the selected excerpt from the supplied recording on a separate track. Align its first audible hit to each marker, leave room for the voice and trim or fade overlapping tails. Keep the opening dry if requested. Compare the first, middle and last hits at normal speed after encoding.
+- Save the recording title and version, source credit, file or library identifier, source in/out points, timeline triggers, fades and gain with the edit. Log any unverified rights. Preserve the dialogue-only mix so the music can be changed independently.
+
 ## Make a rough cut from local clips
 
 When simple cuts fit the brief, use [assemble.py](scripts/assemble.py) from this skill directory. Create a JSON plan with `size` as [width, height], an integer `fps`, and ordered `shots`. Each shot has a `file` relative to the plan, plus `in` and `out` in source seconds. Use even dimensions and square-pixel sources. The helper fits the full picture with padding and keeps the first audio track where available. Use a custom edit for transitions, reframing, graphics or music mixing.

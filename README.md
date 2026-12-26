@@ -25,6 +25,12 @@ Deliver [a plan, a rough cut, a finished export or review notes].
 
 > Use $astra-sde to make a 90-second widescreen wedding film from media/. Sync both cameras to the ceremony audio. Let the vows carry the story. Keep the room laughter and end on the first dance. Save a local review copy.
 
+### Repeating a music cue
+
+> Use $astra-sde to cut these interviews into a montage. Start with voices only. Each time someone says “ready,” restart the same short cue from the track I supplied. Keep every word clear. Save a dialogue-only mix and the cue times with the edit.
+
+For an earlier project, ask which recording the final mix used. The [audio workflow](skills/astra-sde/SKILL.md#find-and-reuse-audio) covers source checks and timing. Supply the recording as audio, as part of your video, or through an authorized library.
+
 ### Screen recording
 
 > Use $astra-sde to turn my screen recording into a beginner tutorial. Open with the finished result. Trim waiting time, keep each click visible and caption the keyboard shortcuts. Leave out music.
